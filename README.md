@@ -6,7 +6,7 @@
 
 [Website](https://binjava.id)
 &nbsp;|&nbsp;
-[Demo](https://erpnextindonesia-stg.frappe.cloud/app)
+[Demo](https://binjava.id/app)
 
 </div>
 

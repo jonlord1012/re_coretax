@@ -1,5 +1,5 @@
 {
-  "app": "RE Coretax",
+  "app": "re_coretax",
   "creation": "2026-01-26 14:05:58.717694",
   "docstatus": 0,
   "doctype": "Workspace Sidebar",
@@ -13,7 +13,7 @@
       "indent": 0,
       "keep_closed": 0,
       "label": "Home",
-      "link_to": "Re Coretax",
+      "link_to": "RE CoreTax",
       "link_type": "Workspace",
       "show_arrow": 0,
       "type": "Link"
@@ -131,7 +131,7 @@
       "indent": 0,
       "keep_closed": 0,
       "label": "Unit Ref",
-      "link_to": "CoreTax Facility Stamp Ref",
+      "link_to": "CoreTax Unit Ref",
       "link_type": "DocType",
       "show_arrow": 0,
       "type": "Link"
@@ -163,9 +163,9 @@
   ],
   "modified": "2026-04-08 15:57:29.613660",
   "modified_by": "Administrator",
-  "module": "RE Coretax",
-  "name": "Re Coretax",
+  "module": "RE CoreTax",
+  "name": "RE CoreTax",
   "owner": "Administrator",
   "standard": 1,
-  "title": "Re Coretax"
+  "title": "RE CoreTax"
 }

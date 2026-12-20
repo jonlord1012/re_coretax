@@ -293,7 +293,6 @@ fixtures = [
                     "Sales Invoice-linking_sales_invoice_to_tax_invoice_number",
                     "Sales Invoice-custom_coretax",
                     "Sales Invoice-custom_customer_pkp",
-                    # "Sales Invoice-custom_transaction_code",
                     "Sales Invoice-custom_tax_invoice_type",
                     "Sales Invoice-custom_tax_additional_info",
                     "Sales Invoice-custom_tax_facility_stamp",
@@ -360,7 +359,7 @@ fixtures = [
             ]
         ],
     },
-    {"dt": "Role", "filters": [["name", "in", ["TaxMen", "System Manager"]]]},
+    {"dt": "Role", "filters": [["name", "in", ["TaxMen"]]]},
     {"dt": "Re Coretax Settings"},
 ]
 

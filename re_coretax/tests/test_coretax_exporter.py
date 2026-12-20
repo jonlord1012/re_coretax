@@ -152,7 +152,7 @@ def test_get_preview_sales_invoice_no_data(mock_get_all):
 
 @patch("frappe.throw")
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
 )
 def test_export_xml_no_invoices(mock_fetch_sales_invoice, mock_frappe_throw):
     # Arrange
@@ -170,7 +170,7 @@ def test_export_xml_no_invoices(mock_fetch_sales_invoice, mock_frappe_throw):
 
 @patch("frappe.enqueue")
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
 )
 def test_export_xml_with_more_than_500_invoices(
     mock_fetch_sales_invoice, mock_frappe_enqueue
@@ -189,10 +189,10 @@ def test_export_xml_with_more_than_500_invoices(
 
 
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.export_xml"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.export_xml"
 )
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
 )
 def test_export_xml_with_successful_export(mock_fetch_sales_invoice, mock_export_xml):
     # Assign
@@ -214,10 +214,10 @@ def test_export_xml_with_successful_export(mock_fetch_sales_invoice, mock_export
 
 @patch("frappe.throw")
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.export_xml"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.export_xml"
 )
 @patch(
-    "indonesia_taxes_and_charges.indonesia_taxes_and_charges.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
+    "re_coretax.re_coretax.doctype.coretax_xml_exporter.coretax_xml_exporter.fetch_sales_invoices"
 )
 def test_export_xml_with_failed_export(
     mock_fetch_sales_invoice, mock_export_xml, mock_frappe_throw

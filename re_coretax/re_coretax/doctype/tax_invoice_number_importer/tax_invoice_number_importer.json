@@ -103,17 +103,7 @@
       "email": 1,
       "print": 1,
       "read": 1,
-      "role": "Pajak Admin",
-      "share": 1,
-      "write": 1
-    },
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "print": 1,
-      "read": 1,
-      "role": "Pajak User",
+      "role": "TaxMen",
       "share": 1,
       "write": 1
     }

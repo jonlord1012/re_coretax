@@ -1,7 +1,7 @@
 app_name = "re_coretax"
 app_title = "RE CoreTax"
 app_publisher = "Binjava Makmur Technology"
-app_description = "Localization of ERPNext for Indonesia region, including Indonesia Tax and Charges feature"
+app_description = "Custom Coretax for RE-System"
 app_email = "info@binjava.id"
 app_license = "agpl-3.0"
 
@@ -293,7 +293,7 @@ fixtures = [
                     "Sales Invoice-linking_sales_invoice_to_tax_invoice_number",
                     "Sales Invoice-custom_coretax",
                     "Sales Invoice-custom_customer_pkp",
-                    "Sales Invoice-custom_transaction_code",
+                    # "Sales Invoice-custom_transaction_code",
                     "Sales Invoice-custom_tax_invoice_type",
                     "Sales Invoice-custom_tax_additional_info",
                     "Sales Invoice-custom_tax_facility_stamp",
@@ -345,23 +345,23 @@ fixtures = [
                 "in",
                 [
                     "Sales Invoice-tax_id-fetch_from",
-                    "Sales Invoice-main-field_order",
-                    "Country-main-field_order",
+                    # "Sales Invoice-main-field_order",
+                    # "Country-main-field_order",
                     "Branch-branch-unique",
-                    "Branch-main-field_order",
-                    "Item-main-field_order",
-                    "UOM-main-field_order",
-                    "Customer-main-field_order",
+                    # "Branch-main-field_order",
+                    # "Item-main-field_order",
+                    # "UOM-main-field_order",
+                    # "Customer-main-field_order",
                     "Customer-tax_id-default",
-                    "Sales Taxes and Charges Template-main-field_order",
-                    "Sales Invoice Item-main-field_order",
-                    "Company-main-field_order",
+                    # "Sales Taxes and Charges Template-main-field_order",
+                    # "Sales Invoice Item-main-field_order",
+                    # "Company-main-field_order",
                 ],
             ]
         ],
     },
-    {"dt": "Role", "filters": [["name", "in", ["Pajak Admin", "Pajak User"]]]},
-    {"dt": "Re CoreTax Settings"},
+    {"dt": "Role", "filters": [["name", "in", ["TaxMen", "System Manager"]]]},
+    {"dt": "Re Coretax Settings"},
 ]
 
 # Automatically update python controller files with type annotations for this app.

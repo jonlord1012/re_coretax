@@ -1,5 +1,5 @@
 {
-  "app": "RE CoreTax",
+  "app": "RE Coretax",
   "creation": "2026-01-26 14:05:58.717694",
   "docstatus": 0,
   "doctype": "Workspace Sidebar",
@@ -163,7 +163,7 @@
   ],
   "modified": "2026-04-08 15:57:29.613660",
   "modified_by": "Administrator",
-  "module": "RE CoreTax",
+  "module": "RE Coretax",
   "name": "Re Coretax",
   "owner": "Administrator",
   "standard": 1,

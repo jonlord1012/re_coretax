@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright (c) 2022, Binjava Makmur Technologyand contributors
+# Copyright (c) 2026, Binjava Makmur Technologyand contributors
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
@@ -19,7 +19,7 @@ def cint(s, default=0):
 
 
 def get_tax_prefix_code(si_doc):
-    re_coretax_settings = frappe.get_single("Re CoreTax Settings")
+    re_coretax_settings = frappe.get_single("Re Coretax Settings")
 
     for prefix in re_coretax_settings.tax_prefix_codes:
         if si_doc.taxes_and_charges == prefix.sales_taxes_and_charges_template:

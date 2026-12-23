@@ -78,6 +78,7 @@ def get_preview_sales_invoice(
         "company": company,
         "posting_date": ["between", [start_invoice_date, end_invoice_date]],
         "taxes_and_charges": ["!=", ""],
+        "customer_group": ["!=", "Online"],
     }
 
     if branch:
@@ -151,6 +152,7 @@ def fetch_sales_invoices(doc):
         "company": doc.company,
         "posting_date": ["between", [doc.start_invoice_date, doc.end_invoice_date]],
         "taxes_and_charges": ["!=", ""],
+        "customer_group": ["!=", "Online"],
     }
 
     if doc.branch:
@@ -210,13 +212,26 @@ def mapping_sales_invoices(invoice_docs, company_doc, doc):
             ],
             as_dict=True,
         )
-
         customer_id_type = {
             "TIN": customer_info.tax_id,
             "National ID": customer_info.nik,
             "Passport": customer_info.customer_id_number,
             "Other ID": customer_info.customer_id_number,
         }
+
+        id_type_key = customer_info.customer_id_type or "TIN"
+        raw_id_value = customer_id_type.get(id_type_key)
+
+        # Fallback for marketplace / retail customers with no NPWP/NIK
+        if not raw_id_value:
+            id_type_key = "TIN"
+            buyer_tin = "0000000000000000"
+            nitku_suffix = "000000"
+            customers_nitku = "0000000000000000000000"
+        else:
+            buyer_tin = customer_info.tax_id or "0000000000000000"
+            nitku_suffix = customer_info.customers_nitku or "000000"
+            customers_nitku = str(raw_id_value) + str(nitku_suffix)
 
         invoice_entry = {
             "posting_date": str(invoice["posting_date"]),
@@ -235,26 +250,24 @@ def mapping_sales_invoices(invoice_docs, company_doc, doc):
             "facility_stamp": ""
             if invoice["tax_facility_stamp"] in ["", None]
             else invoice["tax_facility_stamp"],
-            "seller_id_ntku": str(company_doc.tax_id) + str(company_doc.companys_nitku),
-            "buyer_tin": customer_info.tax_id,
-            "buyer_document": ""
-            if customer_info.customer_id_type in ["", None]
-            else customer_info.customer_id_type,
-            "buyer_country_code": customer_info.tax_country_code,
-            "buyer_document_number": ""
-            if customer_info.customer_id_type in ["TIN", None]
-            else customer_info.nik
-            if customer_info.customer_id_type == "National ID"
-            else customer_info.customer_id_number,
+            "seller_id_ntku": str(company_doc.tax_id or "")
+            + str(company_doc.companys_nitku or ""),
+            "buyer_tin": buyer_tin,
+            "buyer_document": id_type_key,
+            "buyer_country_code": customer_info.tax_country_code or "IDN",
+            "buyer_document_number": "-"
+            if id_type_key == "TIN"
+            else (customer_info.nik or "")
+            if id_type_key == "National ID"
+            else (customer_info.customer_id_number or ""),
             "customer_name": escape_xml_fast(customer_info.customer_name),
-            "customer_address": ""
+            "customer_address": "-"
             if customer_info.company_address_tax_id in ["", None]
             else escape_xml_fast(customer_info.company_address_tax_id),
             "customer_email_as_per_tax_id": ""
             if customer_info.customer_email_as_per_tax_id in ["", None]
             else customer_info.customer_email_as_per_tax_id,
-            "customers_nitku": str(customer_id_type[customer_info.customer_id_type])
-            + str(customer_info.customers_nitku),
+            "customers_nitku": customers_nitku,
             "items": [],
         }
 
